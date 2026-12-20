@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Панорамы 360°</title>
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"
+  >
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    #panorama {
+      width: 100%;
+      height: 100vh;
+    }
+
+    /* Мини-карта */
+    #minimap {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      width: min(440px, calc(100vw - 20px));
+      background: #fff;
+      border: 2px solid #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      z-index: 1000;
+      box-shadow: 0 4px 16px rgba(0,0,0,.5);
+    }
+
+    #mm-tabs {
+      display: flex;
+      position: relative;
+      z-index: 1001;
+      background: #222;
+    }
+
+    #mm-tabs button {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 4px;
+      border: 0;
+      background: #222;
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      pointer-events: auto;
+      touch-action: manipulation;
+    }
+
+    #mm-tabs button:hover {
+      background: #444;
+    }
+
+    #mm-tabs button.active {
+      background: #2f8fff;
+      font-weight: bold;
+    }
+
+    #mm-toggle {
+      flex: 0 0 38px !important;
+      background: #444 !important;
+      font-size: 20px !important;
+    }
+
+    #mm-body {
+      position: relative;
+      background: #eee;
+      min-height: 100px;
+    }
+
+    #mm-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    #mm-name {
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      background: rgba(0,0,0,.65);
+      color: #fff;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 13px;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    #mm-dots {
+      position: absolute;
+      inset: 0;
+    }
+
+    .mm-dot {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      margin: -6px 0 0 -6px;
+      background: #3b4bff;
+      border: 1.5px solid #fff;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: .15s;
+      box-shadow: 0 0 4px rgba(0,0,0,.6);
+      z-index: 2;
+    }
+
+    .mm-dot.c-p {
+      background: #0048ff;
+    }
+
+    .mm-dot.c-x {
+      background: #87ff4b;
+    }
+
+    .mm-dot:hover {
+      transform: scale(1.6);
+      background: #2f8fff;
+      z-index: 5;
+    }
+
+    .mm-dot.active {
+      background: #2f8fff;
+      box-shadow: 0 0 12px #2f8fff;
+      transform: scale(1.5);
+      z-index: 6;
+    }
+
+    /* Сообщение об ошибке */
+    #toast {
+      position: absolute;
+      left: 50%;
+      top: 16px;
+      transform: translateX(-50%);
+      background: rgba(180,30,30,.95);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 6px;
+      z-index: 2000;
+      display: none;
+      font-size: 14px;
+      text-align: center;
+      line-height: 1.4;
+      box-shadow: 0 4px 12px rgba(0,0,0,.5);
+      max-width: calc(100vw - 24px);
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 600px) {
+      #minimap {
+        right: 8px;
+        bottom: 8px;
+        width: calc(100vw - 16px);
+      }
+
+      #mm-tabs button {
+        padding: 9px 3px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="panorama"></div>
+
+  <div id="toast"></div>
+
+  <div id="minimap">
+    <div id="mm-tabs"></div>
+
+    <div id="mm-body">
+      <img id="mm-img" src="" alt="Карта этажа">
+      <div id="mm-name"></div>
+      <div id="mm-dots"></div>
+    </div>
+  </div>
+
+  <!-- Pannellum сначала -->
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+
+  <!-- Наш скрипт после библиотеки -->
+  <script src="script.js"></script>
+
+</body>
+</html>
